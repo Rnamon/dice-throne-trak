@@ -1111,6 +1111,11 @@ html:has(body.at-set),body.at-set{overflow:hidden;overscroll-behavior:none}
 #s-heroes,#s-stats,#s-hero,#s-set .srow,#s-set .about{zoom:var(--tz,1)}
 html[data-ts=large] #s-stats th,html[data-ts=large] #s-stats td{padding-left:5px;padding-right:5px}
 body.at-set .toast{bottom:calc(var(--tab-h) + 84px + env(safe-area-inset-bottom))}   /* clear of the settings footer */
+/* white lettering everywhere the background picture shows through */
+.hsec span{color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.85)}
+#s-set .srow b,#s-set .srow small,#s-set .about,#s-set .about dd,#s-set .about .fine,#s-set .about dd.roles i,#s-set .about dd i,#s-set .ver{color:#fff;opacity:1}
+#s-set .srow,#s-set .about{text-shadow:0 1px 3px rgba(0,0,0,.85)}
+#s-set .about dd.roles i::before{color:#fff}
 main{overflow-x:clip}   /* the hero banner art is scaled up and must not widen the page */
 </style>
 </head>
@@ -4344,7 +4349,7 @@ async function wipe(){
 }
 
 /* ---------------- offline support ---------------- */
-const APP_VERSION = '4.21';
+const APP_VERSION = '4.22';
 let swReg = null;
 
 function takeOver(sw){
