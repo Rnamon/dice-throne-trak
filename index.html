@@ -1012,6 +1012,13 @@ main:has(#s-matrix.on){padding-bottom:0}
 main:has(#s-draw.on){padding-top:12px}
 #s-draw .vsbox.dstage{margin-top:15px}
 .msort small{color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.85)}
+/* result card: a round X in the top-right corner closes it and clears the selection */
+.mpop{overflow:visible;padding-right:22px}
+.mpop .mt{border-radius:10px 0 0 10px}
+.mpop .mclose{position:absolute;top:-14px;right:-14px;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;
+  font-size:24px;line-height:1;color:#fff;background:linear-gradient(180deg,#3E5C8C,#22355A);
+  box-shadow:0 0 0 2px var(--gold),0 3px 6px rgba(0,0,0,.6);z-index:2}
+.mpop .mclose::after{content:"";position:absolute;inset:-6px;border-radius:50%}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -1856,8 +1863,9 @@ function showMatPop(cell){
     line = 'Not played yet';
   }
   pop.innerHTML = tag + '<span class="mb"><span class="mvs">' + esc(r) + '<em>vs</em>' + esc(c) + '</span>' +
-    '<span class="mdet">' + line + '</span><span class="mhint">' + (b ? 'Tap again to edit' : 'Tap again to log it') + '</span></span>';
-  pop.onclick = () => { hideMatPop(); openBattle(r, c); };
+    '<span class="mdet">' + line + '</span><span class="mhint">' + (b ? 'Tap again to edit' : 'Tap again to log it') + '</span></span>' +
+    '<button class="mclose" aria-label="Close">&times;</button>';
+  pop.onclick = e => { hideMatPop(); if (!e.target.closest('.mclose')) openBattle(r, c); };
   pop.hidden = false;
   placeMatPop();
 }
@@ -1867,9 +1875,9 @@ function placeMatPop(){
   const wr = w.getBoundingClientRect(), cr = cell.getBoundingClientRect();
   const pw = pop.offsetWidth, ph = pop.offsetHeight, head = 40;
   let left = cr.left - wr.left + cr.width / 2 - pw / 2;
-  left = Math.max(6, Math.min(left, wr.width - pw - 6));
+  left = Math.max(6, Math.min(left, wr.width - pw - 20));   /* room for the X on the right */
   let top = cr.top - wr.top - ph - 8;
-  if (top < head) top = cr.bottom - wr.top + 8;
+  if (top < head + 16) top = cr.bottom - wr.top + 16;
   pop.style.left = (left + w.scrollLeft) + 'px';   /* the card lives inside the scrolling grid box */
   pop.style.top = (top + w.scrollTop) + 'px';
   pop.classList.toggle('gone', cr.bottom < wr.top + head || cr.top > wr.bottom || cr.right < wr.left + 40 || cr.left > wr.right);
