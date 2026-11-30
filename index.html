@@ -1022,6 +1022,94 @@ main:has(#s-draw.on){padding-top:12px}
 /* no pinch-zoom: the app behaves like an installed app (scrolling still works) */
 html,body{touch-action:pan-x pan-y}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ---------- settings (from DT Intros) ---------- */
+#s-set .sethead{display:flex;align-items:center;gap:18px;flex:none; padding:max(12px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) 10px max(16px,env(safe-area-inset-left,0px))}
+#s-set .sethead h2{margin:0;font-family:var(--head);font-weight:400;font-size:clamp(28px,4.4cqmin + 12px,42px);letter-spacing:.5px;line-height:1;color:#fff; text-shadow:0 3px 0 rgba(0,0,0,.45);white-space:nowrap}
+#s-set .sethead h2 em{font-style:normal;color:var(--gold)}
+#s-set .sbtn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:8px;flex:none;height:44px;padding:0 20px;isolation:isolate; font-weight:600;font-size:19px;letter-spacing:.4px;text-transform:uppercase;color:#fff;white-space:nowrap}
+#s-set .sbtn::before{content:"";position:absolute;inset:0;z-index:-1;transform:skewX(var(--tilt));border-radius:7px;background:var(--slate-face); border:2px solid var(--edge);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 4px 0 var(--edge),0 6px 10px rgba(0,0,0,.35)}
+#s-set .sbtn:active{transform:translateY(2px)}
+#s-set .sbtn:active::before{box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 2px 0 var(--edge)}
+#s-set .sbtn.sm{height:36px;padding:0 15px;font-size:16px}
+#s-set .sbtn svg{width:24px;height:24px;fill:none;stroke:#fff;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
+#s-set .sbtn:disabled{opacity:.45;transform:none}
+#s-set .sbtn.gold{text-shadow:0 1px 0 #9A4A06}
+#s-set .sbtn.gold::before{background:var(--gold-face);border-color:var(--brown);box-shadow:inset 0 2px 0 rgba(255,255,255,.5),0 4px 0 #6B3404,0 6px 10px rgba(0,0,0,.35)}
+#s-set .sseg{display:flex;gap:9px;flex:none}
+#s-set .sseg button{position:relative;isolation:isolate;display:grid;place-items:center;height:36px;padding:0 14px;font-weight:600;font-size:16px;text-transform:uppercase;white-space:nowrap;color:#C9D3EA}
+#s-set .sseg button::before{content:"";position:absolute;inset:0;z-index:-1;transform:skewX(var(--tilt));border-radius:6px; background:linear-gradient(180deg,#2E4468,#1F3050);border:2px solid var(--edge);box-shadow:0 3px 0 var(--edge)}
+#s-set .sseg button[aria-pressed="true"]{color:#fff;text-shadow:0 1px 0 #9A4A06}
+#s-set .sseg button[aria-pressed="true"]::before{background:linear-gradient(180deg,var(--gold-hi),var(--gold) 50%,var(--gold-lo));border-color:var(--brown)}
+#s-set .sseg button:disabled{opacity:.45}
+#s-set .tog{position:relative;flex:none;width:84px;height:40px;border-radius:999px;background:linear-gradient(180deg,#0B0F17,#1A2131);box-shadow:inset 0 2px 6px rgba(0,0,0,.8),0 0 0 2px #2A3346}
+#s-set .tog::after{content:"";position:absolute;top:3px;left:3px;width:34px;height:34px;border-radius:50%;transition:left .18s,background .18s; background:radial-gradient(circle at 35% 30%,#8B95AD,#566079 60%,#343C50);box-shadow:0 2px 3px rgba(0,0,0,.6)}
+#s-set .tog[aria-checked="true"]::after{left:calc(100% - 37px);background:radial-gradient(circle at 35% 30%,var(--gold-hi),var(--gold) 50%,#9A5A08);box-shadow:0 0 10px rgba(247,181,44,.45),0 2px 3px rgba(0,0,0,.6)}
+#s-set .setbody{flex:1;min-height:0;display:flex;flex-direction:column;gap:14px}
+#s-set .stabs{display:flex;gap:8px;padding:2px 16px 0}
+#s-set .stab{position:relative;flex:1;display:grid;place-items:center;height:46px;isolation:isolate;font-weight:600;font-size:18px;text-transform:uppercase;letter-spacing:.4px;color:#fff}
+#s-set .stab::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:6px;transform:skewX(var(--tilt));background:var(--slate-face);border:2px solid var(--edge);box-shadow:0 4px 0 var(--edge)}
+#s-set .stab[aria-selected="true"]{text-shadow:0 2px 0 #9A4A06}
+#s-set .stab[aria-selected="true"]::before{background:var(--gold-face);border-color:var(--brown);box-shadow:none; box-shadow:inset 0 2px 0 rgba(255,255,255,.5),0 4px 0 #6B3404}
+#s-set .panes{flex:1;min-height:0;overflow:auto;padding:4px 22px 90px}
+#s-set .pane{display:flex;flex-direction:column;max-width:620px}
+#s-set .srow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;padding:12px 0;border-bottom:1.5px solid rgba(52,64,94,.6)}
+#s-set .srow .lab{flex:1;min-width:160px}
+#s-set .srow .sseg{flex-wrap:wrap;max-width:100%}
+#s-set .srow.nb{border-bottom:0;padding-bottom:0}
+#s-set .srow.nb + .srow{padding-top:6px}
+#s-set .bgpick{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:9px;padding:8px 0 12px}
+#s-set .bgpair{display:grid;grid-template-rows:1fr 1fr;gap:5px;aspect-ratio:16/10}
+#s-set .bgpair .bgtile{aspect-ratio:auto;height:100%;border-radius:7px}
+#s-set .bgtile{position:relative;aspect-ratio:16/10;border-radius:8px;overflow:hidden;border:2.5px solid var(--line);background:var(--panel);display:block}
+#s-set .bgtile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;max-width:none}
+#s-set .bgtile.base{background:radial-gradient(ellipse at 30% 20%,rgba(80,100,140,.3),transparent 60%),radial-gradient(ellipse at 80% 90%,rgba(0,0,0,.6),transparent 60%),var(--ink)}
+#s-set .bgtile span{position:absolute;left:0;right:0;bottom:0;padding:10px 4px 3px;font-weight:700;font-size:13px;letter-spacing:.6px;text-transform:uppercase;text-align:center;color:#fff;line-height:1.1; background:linear-gradient(180deg,transparent,rgba(0,0,0,.75));text-shadow:0 1px 2px #000}
+#s-set .bgtile.base span{position:absolute;inset:0;display:grid;place-items:center;padding:0;background:none}
+#s-set .bgtile[aria-pressed="true"]{border-color:var(--gold);box-shadow:0 0 0 2px rgba(247,181,44,.35),0 0 14px rgba(247,181,44,.5)}
+#s-set .bgo{flex:1;min-width:190px;max-width:320px;display:flex;align-items:center;gap:12px}
+#s-set .bgo input{flex:1;min-width:0;accent-color:var(--gold);height:28px;cursor:pointer}
+#s-set .bgo output{min-width:3.2em;text-align:right;font-weight:700;font-size:18px;color:#fff}
+#s-set .srow.dim .bgo{opacity:.4}
+#s-set .panes{overflow-x:hidden}
+#s-set .srow b{display:block;font-weight:600;font-size:21px;color:#C3CDE4}
+#s-set .srow small{display:block;font-size:14px;font-weight:600;color:#7D89A6;line-height:1.2;margin-top:2px}
+#s-set #talkNote{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#s-set .about{padding:16px 0 8px;font-size:16px;color:var(--muted);line-height:1.45}
+#s-set .about h3{margin:18px 0 6px;font-family:var(--head);font-weight:400;font-size:22px;color:#fff;letter-spacing:.3px}
+#s-set .about dl{margin:0;display:grid;gap:8px}
+#s-set .about dt{font-weight:700;font-size:12.5px;text-transform:uppercase;letter-spacing:.8px;color:var(--gold)}
+#s-set .about dd{margin:0;color:var(--muted)}
+#s-set .about dd.roles{display:grid;gap:5px}
+#s-set .about dd.roles span{display:block}
+#s-set .about dd.roles i,#s-set .about dd i{font-style:normal;color:#9AA6C2}
+#s-set .about dd.roles i::before{content:"— ";color:#5E6C8F}
+#s-set .about dd i.more{display:inline-block;margin-top:6px}
+#s-set .about dl{gap:14px}
+#s-set .about .fine{font-size:14px;color:#9AA6C2}
+#s-set .about b{color:#fff}
+#s-set .about .dev{color:var(--gold)}
+#s-set .about .appname{margin-top:0}
+#s-set .about p{margin:0 0 8px}
+#s-set .setfoot{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:space-between;gap:12px; padding:12px max(22px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(22px,env(safe-area-inset-left,0px)); background:linear-gradient(to top,var(--ink) 60%,transparent)}
+#s-set .ver{font-weight:700;font-size:15px;color:#fff;opacity:.85;letter-spacing:.4px;font-variant-numeric:tabular-nums}
+/* settings: a fixed screen between the top and the tab bar; only the panes scroll */
+body.at-set .topbar{display:none}
+html:has(body.at-set),body.at-set{overflow:hidden;overscroll-behavior:none}
+#s-set.on{position:fixed;left:0;right:0;top:0;bottom:calc(var(--tab-h) + env(safe-area-inset-bottom));z-index:5;display:flex;flex-direction:column;font-family:var(--cond);color:var(--bone)}
+#s-set .sethead{padding:calc(14px + env(safe-area-inset-top)) 22px 10px}
+#s-set .sethead h2{font-size:30px;text-transform:none}
+#s-set .setbody{max-width:760px;width:100%;margin:0 auto}
+#s-set .setfoot{background:linear-gradient(to top,rgba(20,26,38,.96) 60%,transparent)}
+#s-set .sbtns{display:flex;gap:12px;flex-wrap:wrap}
+#s-set .sbtn.red::before{background:var(--loss-face);border-color:#5A1220;box-shadow:inset 0 2px 0 rgba(255,255,255,.3),0 4px 0 #5A1220,0 6px 10px rgba(0,0,0,.35)}
+#s-set .bgtile{width:100%;padding:0;color:#fff}
+#s-set .pane[hidden]{display:none}
+/* text size: lists and records grow or shrink; the fitted screens (home, matrix, draw) stay as they are */
+#s-heroes,#s-stats,#s-hero,#s-set .srow,#s-set .about{zoom:var(--tz,1)}
+html[data-ts=large] #s-stats th,html[data-ts=large] #s-stats td{padding-left:5px;padding-right:5px}
+body.at-set .toast{bottom:calc(var(--tab-h) + 84px + env(safe-area-inset-bottom))}   /* clear of the settings footer */
+main{overflow-x:clip}   /* the hero banner art is scaled up and must not widen the page */
 </style>
 </head>
 <body class="at-home">
@@ -1185,84 +1273,55 @@ html,body{touch-action:pan-x pan-y}
     </div>
   </section>
 
-  <!-- ========== SETTINGS ========== -->
+  <!-- ========== SETTINGS (laid out like DT Intros: tabs, rows, footer) ========== -->
   <section class="screen" id="s-set">
-    <div class="card">
-      <h3 style="font-size:17px;margin-bottom:6px">Backup</h3>
-      <p class="small muted" style="margin:0 0 12px">
-        Your battles live in this browser and nowhere else — not on the server, not in the repo.
-        Clearing browser data wipes them. Export a file now and then.
-      </p>
-      <div class="btnrow">
-        <button class="btn" onclick="exportData()">Export file</button>
-        <button class="btn" onclick="$('#imp').click()">Import file</button>
+    <header class="sethead"><h2>Settings</h2></header>
+    <div class="setbody">
+      <div class="stabs" role="tablist" id="setTabs">
+        <button class="stab" role="tab" data-tab="display">Display</button>
+        <button class="stab" role="tab" data-tab="data">Data</button>
+        <button class="stab" role="tab" data-tab="about">About</button>
       </div>
-      <input type="file" id="imp" accept="application/json" style="display:none" onchange="importData(this)">
+      <div class="panes">
+        <div class="pane" data-pane="display">
+          <div class="srow"><div class="lab"><b>Text size</b><small>Names, records and lists across the app</small></div>
+            <div class="sseg" id="tsizeSeg"><button data-v="small">Small</button><button data-v="normal">Normal</button><button data-v="large">Large</button></div></div>
+          <div class="srow nb"><div class="lab"><b>Background</b></div></div>
+          <div class="bgpick" id="bgPick"></div>
+          <div class="srow nb" id="bgoRow"><div class="lab"><b>Background opacity</b></div>
+            <div class="bgo"><input type="range" id="bgoRange" min="40" max="100" step="5" value="70" oninput="setBgo(this.value)" aria-label="Background picture opacity"><output id="bgoVal">70%</output></div></div>
+        </div>
+        <div class="pane" data-pane="data" hidden>
+          <div class="srow"><div class="lab"><b>Backup</b><small>Your battles live only on this phone. Clearing browser data wipes them, so export a file now and then.</small></div>
+            <div class="sbtns"><button class="sbtn sm gold" onclick="exportData()">Export file</button><button class="sbtn sm" onclick="$('#imp').click()">Import file</button></div>
+            <input type="file" id="imp" accept="application/json" style="display:none" onchange="importData(this)"></div>
+          <div class="srow"><div class="lab"><b>Last export</b><small id="lastExp">Never</small></div></div>
+          <div class="srow"><div class="lab"><b>Erase all data</b><small>Deletes every battle and pool. Can't be undone.</small></div>
+            <button class="sbtn sm red" onclick="wipe()">Erase</button></div>
+        </div>
+        <div class="pane" data-pane="about" hidden>
+          <div class="srow"><div class="lab"><b id="aboutVer">Version</b><small>Updates install themselves when you open the app.</small></div>
+            <button class="sbtn sm" id="updBtn" onclick="checkUpdate()">Check for updates</button></div>
+          <div class="about">
+            <h3 class="appname">Dice Throne Matrix</h3>
+            <p><span class="dev">App developed by</span> <b>Gad Freund (Rnamon)</b></p>
+            <p class="fine">An unofficial personal tracker for every Dice Throne matchup. Non-commercial and made purely out of love for the game. Not affiliated with or endorsed by Roxley Games. Dice Throne and all related names belong to their respective owners.</p>
+            <h3>Dice Throne</h3>
+            <dl>
+              <div><dt>Original creators &amp; creative direction</dt><dd class="roles"><span><b>Nate Chatellier</b> <i>Original Creator; Game Design &amp; Development; Creative Direction</i></span><span><b>Manny Trembley</b> <i>Original Creator; Game Design; Illustration; Creative Direction</i></span><span><b>Gavan Brown</b> <i>Original Creator; Game Design &amp; Development; Graphic &amp; Product Design; Creative Direction</i></span></dd></div>
+              <div><dt>Game design, development &amp; rules</dt><dd class="roles"><span><b>John Heidrich</b> <i>Game Design &amp; Development; Rules Editing; Lead Beta Testing; Community Engagement</i></span><span><b>Josh Vett</b> <i>Game Design (Vanguard); Media, Video Editing &amp; Marketing</i></span><span><b>Aaron Hein</b> <i>Game Design; Rules Editing; Playtesting</i></span><span><b>Simon Rourke</b> <i>Rules Editing &amp; Development (Season Two)</i></span></dd></div>
+              <div><dt>Illustration, graphic &amp; product design</dt><dd class="roles"><span><b>Nick Malara</b> <i>Illustration &amp; Graphic Design</i></span><span><b>Britt Anderson</b> <i>Illustration &amp; Graphic Design</i></span><span><b>Gui Landgraf</b> <i>Graphic &amp; Product Design</i></span><span><b>Damien Mammoliti</b> <i>Illustration; Product &amp; Graphic Design</i></span><span><b>Mr. Cuddington</b> <i>Product &amp; Graphic Design</i></span><span><b>Noah Adelman</b> <i>Product &amp; Graphic Design</i></span><span><b>Gabriel Martin</b> <i>Product &amp; Graphic Design</i></span></dd></div>
+              <div><dt>Hero miniature sculpting</dt><dd class="roles"><span><b>Herriberto Valle</b> <i>Hero Miniature Sculpting &amp; Art</i></span><span><b>Todd Hone</b> <i>Hero Miniature Sculpting &amp; Art</i></span></dd></div>
+              <div><dt>Production, operations &amp; community</dt><dd class="roles"><span><b>Aaron Waltmann</b> <i>Operations; Project Management; Community Engagement</i></span><span><b>Jonathan Herrera-Thomas</b> <i>Community Development; Playtesting</i></span><span><b>Jeff Beal</b> <i>Operations; Special Thanks</i></span><span><b>Casey Sershon</b> <i>CEO</i></span><span><b>Jondi Soper</b> <i>Project Management; Social Media &amp; Marketing</i></span><span><b>Adrien Crochette</b> <i>Sales Manager</i></span><span><b>Kat Chaluisant</b> <i>Customer Service</i></span></dd></div>
+              <div><dt>Beta testers &amp; playtesters</dt><dd>Adam Thies, Alex Myers-Haas, Alex Speck, Ashton Jacobson, Blake Royall, Brandt Arganbright, Brett Smith, Cam Roberts, Chris Petkidis, Christopher Peterson, Colin Weir, Corey Cook, Dan Hibbing, Daniel Dar, Danny Jacobson, Darnell Malone, David Hou, David Jacobson, David Whitesel, Derick Gilkeson, Devin Elie, Dimitris Bourdis, Dino Pathoummahong, Drake Finney, Dustin Millican, Dylan Chin, Eric Bouma, Grace Galayda, Heather Hash, Hunter Cates, Jacob Adams, Jacob Thies, Jeffrey Jacobson, Joel Smart, John Bub, Jonathan Westfall, Jordan Anderson, Joseph Zink, Josh Forsyth, Josh Hou, Julie Bub, Justin Nguyen, Kasey Schertenleib, Kevin Heidrich, Kevin Nguyen, Kriston Broxson, Leo Settipani, Liam Fairley, Luke Pinyerd, Matt Sadler, Michael Hash, Nate Shetler, Nick Lem, Noah Burke, Patrick Woodward, Rex Edward Custorio, Rick May, Ryan Muehlberg, Sammi Roberts, Sarah Slyman, Stelios Tavoularis, Thomas Dreeves, Todd Daniels, Tomer Rosenbaum, Veronica Elie, William Christian Silvester, William Griffin.<br><i class="more">And the many additional members of the Dice Throne beta-testing community.</i></dd></div>
+              <div><dt>Special thanks &amp; historical contributors</dt><dd>Adam Wyse, Adrian Vaughan, Al Leduc, Brenda Mulgrew, Brett MacDonald, Charlie Kaminsky, Dan Tolczyk, Derek O’Neil, Eric Morrissette, George Georgiadis, Glen Dresser, Hamidreza Ansari, Heather Murray Anderson, Jake Wright, Jamey Stegmaier, Jeremy Huish, Jesse Carr, Julia Finney, Kira Anne Peavley, Landon Rawson, Leland McKenzie, Lisa Trembley, Martyn Poole, Matt Stegeman, Megan Chatellier, Michael Cox, Nik Tsolomitis, Onuralp Cakir, Paraic Mulgrew, Paul Saxberg, Sean Thomas, Sharmilla Brown, Shaun Carlson, Stephanie Schossow, Thomas Covert, Timothy Berens, Tony Sterago.</dd></div>
+            </dl>
+            <p class="fine" style="margin-top:12px">For Hero specific credits, see Hero Leaflets.</p>
+          </div>
+        </div>
+      </div>
     </div>
-
-    <div class="card">
-      <h3 style="font-size:17px;margin-bottom:6px">Version</h3>
-      <p class="small muted" style="margin:0 0 12px">
-        Running <b id="verNum">—</b>. Updates install themselves, usually within a minute
-        of reopening the app. Impatient? Check now.
-      </p>
-      <button class="btn gold block" id="updBtn" onclick="checkUpdate()">Check for updates</button>
-    </div>
-
-    <button class="btn block" style="margin-bottom:14px" onclick="go('bkg')">Backgrounds</button>
-
-    <button class="btn block" style="margin-bottom:14px" onclick="go('credits')">Credits</button>
-
-    <button class="btn danger block" onclick="wipe()">Erase all data</button>
-  </section>
-
-  <!-- ========== CREDITS ========== -->
-  <section class="screen" id="s-credits">
-    <button class="link" style="margin-bottom:10px" onclick="go('set')">&lsaquo; Setup</button>
-
-    <div class="card">
-      <h3 style="font-size:17px;margin-bottom:8px">Dice Throne Matrix</h3>
-      <p class="small" style="margin:0 0 6px">App developed by <b>Gad Freund</b>.</p>
-      <p class="tiny muted" style="margin:0">
-        An unofficial personal tracker, non-commercial and made purely out of love for the game.
-        Not affiliated with or endorsed by Roxley Games. Dice Throne and all related names belong
-        to their respective owners.
-      </p>
-    </div>
-
-    <div class="card">
-      <h3 style="font-size:17px;margin-bottom:10px">Dice Throne</h3>
-
-      <div class="cr"><span>Game design</span><p>Nate Chatellier, Manny Trembley, Gavan Brown</p></div>
-      <div class="cr"><span>Game development</span><p>Nate Chatellier, John Heidrich</p></div>
-      <div class="cr"><span>Graphic design</span><p>Gavan Brown, Gui Landgraf, Britt Anderson, Nick Malara</p></div>
-      <div class="cr"><span>Illustration</span><p>Manny Trembley, Nick Malara, Britt Anderson</p></div>
-      <div class="cr"><span>Operations</span><p>Aaron Waltmann, Jeff Beal</p></div>
-      <div class="cr"><span>Community Development Director</span><p>Jonathan Herrera-Thomas</p></div>
-      <div class="cr"><span>Media and Marketing</span><p>Josh Vett</p></div>
-      <div class="cr"><span>Trays &amp; Storage</span><p>TrayForge, GameTrayz</p></div>
-      <div class="cr"><span>Main rulebook editors</span><p>John Heidrich and many others who helped</p></div>
-      <div class="cr"><span>Playtesters</span><p>John Heidrich, Noah Burke, Jonathan Westfall, Heather Hash, Michael Hash, Nick Lem, Kevin Heidrich, Christopher Peterson, Jacob Adams, Rex Edward Custorio, Grace Galayda, Rick May, Chris Petkidis, Patrick Woodward, Cam Roberts, Josh Hou, Derick Gilkeson, Dustin Millican, Devin Elie, Drake Finney, Eric Bouma, Kasey Schertenleib, Dino Pathoummahong, David Jacobson, Daniel Dar, Luke Pinyerd, Corey Cook, Todd Daniels, Justin Nguyen, Ryan Muehlberg, Brandt Arganbright, Danny Jacobson, Tomer Rosenbaum, Jeffrey Jacobson, Ashton Jacobson, Veronica Elie, Dylan Chin, Liam Fairley, Sammi Roberts, Sarah Slyman and the rest of the beta team.</p></div>
-
-      <p class="small muted" style="margin:16px 0 0">For Hero specific credits, see Hero Leaflets.</p>
-    </div>
-  </section>
-
-  <!-- ========== BACKGROUNDS ========== -->
-  <section class="screen" id="s-bkg">
-    <button class="link" style="margin-bottom:10px" onclick="go('set')">&lsaquo; Setup</button>
-
-    <div class="card">
-      <h3 style="font-size:17px;margin-bottom:2px">Background</h3>
-      <div class="bgpick" id="bgPick"></div>
-    </div>
-
-    <div class="card" id="bgoRow">
-      <label for="bgoRange" style="margin-top:0">Background opacity &middot; <span id="bgoVal">70%</span></label>
-      <input type="range" id="bgoRange" min="40" max="100" step="5" value="70"
-             oninput="setBgo(this.value)" style="padding:0">
-    </div>
-
+    <footer class="setfoot"><span class="ver" id="verNum"></span><button class="sbtn sm" onclick="restoreDefaults()">Restore defaults</button></footer>
   </section>
 </main>
 
@@ -1684,6 +1743,7 @@ function go(id, back){
   $$('.screen').forEach(s => s.classList.remove('on'));
   $('#s-' + id).classList.add('on');
   document.body.classList.toggle('at-home', id === 'home');
+  document.body.classList.toggle('at-set', id === 'set');
   $$('.tabs button').forEach(b => b.classList.remove('on'));
   const tab = $('#t-' + id); if (tab) tab.classList.add('on');
   window.scrollTo(0,0);
@@ -1692,8 +1752,7 @@ function go(id, back){
   if (id === 'stats')  renderStats();
   if (id === 'draw')   { measureTopbar(); renderDraw(); requestAnimationFrame(placeVS); }
   if (id === 'home')   { renderHome(); homeArtNext(); }
-  if (id === 'bkg')     renderThemes();
-  if (id === 'bkg' || id === 'credits') $('#t-set').classList.add('on');
+  if (id === 'set')    renderSettings();
 }
 
 /* ---------------- home ---------------- */
@@ -4191,6 +4250,52 @@ function logDraw(){
   lastDraw[1] ? openBattle(lastDraw[0], lastDraw[1]) : openBattle(lastDraw[0]);
 }
 
+
+/* ---------------- settings ---------------- */
+let setTab = 'display';
+const TSIZE = { small:.9, normal:1, large:1.1 };
+
+function applyTextSize(){
+  document.documentElement.style.setProperty('--tz', TSIZE[S.tsize] || 1);
+  document.documentElement.dataset.ts = S.tsize || 'normal';
+}
+
+function renderSettings(){
+  $$('#setTabs .stab').forEach(b => b.setAttribute('aria-selected', String(b.dataset.tab === setTab)));
+  $$('#s-set .pane').forEach(p => p.hidden = p.dataset.pane !== setTab);
+  $$('#tsizeSeg button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === (S.tsize || 'normal'))));
+  const e = S.lastExport;
+  $('#lastExp').textContent = e ? fmtDate(e.date) + ' · ' + e.n + ' battle' + (e.n === 1 ? '' : 's') : 'Never';
+  $('#verNum').textContent = 'Version ' + APP_VERSION;
+  $('#aboutVer').textContent = 'Version ' + APP_VERSION;
+  renderThemes();
+}
+
+$('#setTabs').addEventListener('click', e => {
+  const b = e.target.closest('.stab'); if (!b) return;
+  setTab = b.dataset.tab;
+  renderSettings();
+  $('#s-set .panes').scrollTop = 0;
+});
+
+$('#tsizeSeg').addEventListener('click', async e => {
+  const b = e.target.closest('button'); if (!b) return;
+  S.tsize = b.dataset.v;
+  applyTextSize();
+  renderSettings();
+  await save();
+});
+
+/* Restore defaults: display only. Battles, pools and heroes are never touched. */
+async function restoreDefaults(){
+  S.theme = 'random'; S.bgo = DEFAULT_BGO; delete S.scrim; S.tsize = 'normal';
+  rollRandomTheme();
+  applyTheme(); applyTextSize();
+  await save();
+  renderSettings();
+  toast('Settings restored');
+}
+
 /* ---------------- backup ---------------- */
 function exportData(){
   const blob = new Blob([JSON.stringify(S, null, 2)], { type: 'application/json' });
@@ -4199,6 +4304,9 @@ function exportData(){
   a.download = 'dice-throne-matrix-' + today() + '.json';
   a.click();
   URL.revokeObjectURL(a.href);
+  S.lastExport = { date: today(), n: Object.keys(S.battles).length };
+  save();
+  if (screenNow === 'set') renderSettings();
   toast('File exported');
 }
 
@@ -4215,6 +4323,7 @@ function importData(input){
       if (!S.sort) S.sort = 'abc';
       migrateHP();
       await save();
+      applyTheme(); applyTextSize();
       renderSortBars(); fillSelects();
       refresh();
       toast('Imported ' + Object.keys(S.battles).length + ' battles');
@@ -4226,14 +4335,14 @@ function importData(input){
 
 async function wipe(){
   if (!confirm('Erase every battle and reset to the original 45 heroes?')) return;
-  S = { heroes: SEED.slice(), battles: {}, sort: S.sort || 'abc' };
+  S = { heroes: SEED.slice(), battles: {}, sort: S.sort || 'abc', theme: S.theme, bgo: S.bgo, tsize: S.tsize };
   await save();
   refresh();
   toast('Everything reset');
 }
 
 /* ---------------- offline support ---------------- */
-const APP_VERSION = '4.19';
+const APP_VERSION = '4.20';
 let swReg = null;
 
 function takeOver(sw){
@@ -4410,12 +4519,12 @@ if (document.fonts && document.fonts.ready) document.fonts.ready.then(measureTop
   migrateHP();
   mergeSeed();
   applyTheme();
+  applyTextSize();
   initBackButton();
   renderSortBars();
   fillSelects();
   renderHome();
   startHomeArt();
-  $('#verNum').textContent = 'v' + APP_VERSION;
 })();
 </script>
 </body>
